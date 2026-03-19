@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Failure Simulation</title>
+  <style>
+    body {margin:0;background:black;color:lime;font-family:monospace;overflow:hidden;}
+    .terminal {position:absolute;width:100%;height:100%;white-space:pre;font-size:14px;line-height:1.2;opacity:0.8;}
+    .error,.warning,.alert {position:absolute;padding:20px;font-weight:bold;}
+    .error {border:3px solid red;background:#330000;color:white;font-size:22px;animation:glitch 0.2s infinite;}
+    .warning {border:3px solid yellow;background:#222200;color:yellow;font-size:20px;animation:flicker 0.3s infinite;}
+    .alert {border:5px solid red;background:black;color:red;font-size:50px;animation:pulse 0.5s infinite;}
+    @keyframes glitch{0%{transform:translate(0,0);}25%{transform:translate(15px,-15px);}50%{transform:translate(-15px,15px);}75%{transform:translate(15px,15px);}100%{transform:translate(0,0);}}
+    @keyframes flicker{0%{opacity:1;}50%{opacity:0.1;}100%{opacity:1;}}
+    @keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.3);}100%{transform:scale(1);}}
+    .overlay {position:fixed;top:0;left:0;width:100%;height:100%;background:black;color:red;font-size:40px;display:flex;align-items:center;justify-content:center;z-index:9999;display:none;}
+    .hack-box {
+      position: fixed;
+      width: 400px;
+      height: 200px;
+      background: black;
+      border: 6px solid red;
+      color: red;
+      font-size: 40px; /* أكبر وواضح */
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 0.7s infinite;
+      z-index: 10000;
+    }
+    #hack1 {top: 20%; left: 20%;}
+    #hack2 {top: 60%; left: 60%;}
+  </style>
+</head>
+<body>
+  <div class="terminal" id="terminal"></div>
+  <div class="overlay" id="overlay">SYSTEM FREEZE... REBOOT REQUIRED</div>
+  <div class="hack-box" id="hack1" style="display:none;">تم تهكير النظام بنجاح</div>
+  <div class="hack-box" id="hack2" style="display:none;">تم تهكير النظام بنجاح</div>
+  <audio id="alarm" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg"></audio>
+
+  <script>
+    const terminal=document.getElementById("terminal");
+    const overlay=document.getElementById("overlay");
+    const alarm=document.getElementById("alarm");
+    const hack1=document.getElementById("hack1");
+    const hack2=document.getElementById("hack2");
+
+    const commands=["root@system:~$ sudo rm -rf /","Initializing kernel panic sequence...","Segmentation fault at 0x004F","Loading corrupted module: virus.dll","WARNING: Unauthorized access attempt detected","ERROR: Disk read failure - sector 1024",">>> System call interrupted <<<","root@system:~$ ps aux | grep malware","CRITICAL: Firewall disabled, ports open","root@system:~$ echo 'System compromised!'","Memory dump: 0xDEAD 0xBEEF 0xFEED","root@system:~$ shutdown -h now","ALERT: Recursive loop detected, aborting...","!!! SYSTEM BREACH !!!","!!! CRITICAL ERROR !!!","!!! DEVICE FAILURE !!!"];
+    const messages=["Error Code: 0xDEAD - Kernel Trap","Warning: Unauthorized Access Detected","Critical Failure: Disk Read Error","Fatal Exception: Recursive Loop","Alert: Security Breach - Firewall Disabled","Danger: Malware Simulation Active!","!!! SYSTEM COMPROMISED !!!","!!! CRITICAL ALERT !!!","!!! SYSTEM FAILURE !!!"];
+
+    setInterval(()=>{terminal.innerText+=commands[Math.floor(Math.random()*commands.length)]+"\n";if(terminal.innerText.length>3000){terminal.innerText=terminal.innerText.slice(-2000);}},80);
+
+    function spawnMessage(){let div=document.createElement("div");let typeRand=Math.random();if(typeRand<0.33)div.className="error";else if(typeRand<0.66)div.className="warning";else div.className="alert";div.style.top=Math.random()*window.innerHeight+"px";div.style.left=Math.random()*window.innerWidth+"px";div.innerText=messages[Math.floor(Math.random()*messages.length)];document.body.appendChild(div);}
+    setInterval(spawnMessage,200);
+
+    setInterval(()=>{document.body.style.background=["black","darkblue"][Math.floor(Math.random()*2)];},400);
+
+    // انهيار سريع بعد ثانيتين
+    setTimeout(()=>{
+      overlay.style.display="flex";
+      hack1.style.display="flex";
+      hack2.style.display="flex";
+      alarm.loop=true; // صوت إنذار متكرر
+      alarm.play();
+      alert("Fatal Exception: Browser Crash Detected!");
+      setTimeout(()=>{
+        document.body.innerHTML="";
+        window.close(); // يقفل النافذة المنبثقة فعليًا
+      },2500); // مدة العرض أطول (2.5 ثانية)
+    },2000);
+  </script>
+</body>
+</html>
